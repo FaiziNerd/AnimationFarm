@@ -45,3 +45,11 @@ test('a handle and the address of a profile find the creator', () => {
 test('nothing typed finds nothing', () => {
   for (const words of ['', '   ', '@', '???']) assert.deepEqual(names(words), [[], []], words);
 });
+
+test('the address of a profile works with encoded letters too', () => {
+  const people = [{ name: 'Tokyo Kitchen', handle: '東京キッチン', category: { name: 'Food' } }];
+  const found = (words) => find({ words, categories: [], creators: people, most: 5 }).creators.length;
+  assert.equal(found('https://www.youtube.com/@東京キッチン'), 1);
+  assert.equal(found(encodeURI('https://www.youtube.com/@東京キッチン/videos')), 1);
+  assert.equal(found('https://www.youtube.com/@50%'), 0); // not a valid code, and still no error
+});

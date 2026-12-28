@@ -8,7 +8,15 @@ const plain = (text) => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCas
 function handleIn(typed) {
   const path = /^(?:https?:\/\/)?(?:[\w-]+\.)+[a-z]{2,}\/([^?#\s]+)/i.exec(typed.trim())?.[1];
   const parts = path?.split('/').filter((part) => part && !/^(c|user|channel)$/i.test(part)) ?? [];
-  return parts.find((part) => part.startsWith('@')) ?? parts[0];
+  return readable(parts.find((part) => part.startsWith('@')) ?? parts[0]);
+}
+// Browsers copy an address with letters such as é as codes: %C3%A9.
+function readable(part) {
+  try {
+    return part && decodeURIComponent(part);
+  } catch {
+    return part; // a % that is not part of a code
+  }
 }
 function wordsOf(typed) {
   return plain(handleIn(typed) ?? typed)
