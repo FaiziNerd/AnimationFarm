@@ -40,7 +40,7 @@ function gesture(line, i, last, props, emotion) {
 export function planScenes({ script, lines = fitLines(linesOf(script).slice(0, 40)), vocabulary }) {
   return {
     version: 1,
-    title: lines[0].slice(0, 60),
+    title: lines[0].slice(0, 60).replace(/[\uD800-\uDBFF]$/, ''), // not half an emoji
     scenes: lines.map((line, i) => {
       const hits = choosePictures({ line, vocabulary });
       const last = i === lines.length - 1;
