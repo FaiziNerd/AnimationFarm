@@ -29,9 +29,12 @@ function score(words, name, rest) {
   const [title, other] = [plain(name), plain(rest)];
   let sum = 0;
   for (const word of words) {
-    const at = title.indexOf(word);
-    if (at === 0 || (at > 0 && /[^\p{L}\p{N}]/u.test(title[at - 1]))) sum += 3;
-    else if (at > 0) sum += 2;
+    let at = title.indexOf(word);
+    const inside = at >= 0;
+    // "art" is in the middle of "Smart Art" first, and then at the start of a word.
+    while (at > 0 && !/[^\p{L}\p{N}]/u.test(title[at - 1])) at = title.indexOf(word, at + 1);
+    if (at >= 0) sum += 3;
+    else if (inside) sum += 2;
     else if (other.includes(word)) sum += 1;
     else return 0;
   }
