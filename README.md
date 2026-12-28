@@ -20,8 +20,8 @@
   <a href="https://imagine-art.github.io/AnimationFarm/editor.html?category=ct_ul5l53aayqzsn5pfeul26hc6wu#r=BcExCsMwDAXQq6h_FqFZfYBC925JBhELampbQTaGpPTufe-LgTAzOgJeb6ViVsk8qmskoSNdl0xrfVKRqCTUDt2TZIqa01A_p7U-0lBqXbzdwMgI6HaC0RCWZeY7w23_aMe2MQoCqlXF7w8">
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="docs/demo-still.webp">
-      <source media="(max-width: 600px)" srcset="docs/demo-mobile.webp">
-      <img src="docs/demo.webp" width="960" alt="In AnimationFarm, write a story about delivering pizza to the moon, swap in a rocket, try seven looks and save the video.">
+      <source media="(max-width: 600px)" srcset="docs/demo-mobile.gif">
+      <img src="docs/demo.gif" width="960" alt="In AnimationFarm, write a story about delivering pizza to the moon, swap in a rocket, try seven looks and save the video.">
     </picture><br>
     <strong>Remix this reel</strong></a> · <a href="docs/reels/">Examples</a> · <a href="docs/architecture.md">Docs</a>
 </p>
