@@ -25,6 +25,15 @@ test('the start of a word in the name comes first, then the middle of one, then 
   assert.deepEqual(names('paper', 1)[1], ['Paper Moon Lab']);
 });
 
+test('a word that starts later in the name still counts as a start', () => {
+  const people = ['Party Time', 'Smart Art'].map((name) => ({ name, handle: 'x', category: { name: 'y' } }));
+  const found = find({ words: 'art', categories: [], creators: people, most: 5 });
+  assert.deepEqual(
+    found.creators.map(({ name }) => name),
+    ['Smart Art', 'Party Time'],
+  );
+});
+
 test('every word has to match, in any order and with or without accents', () => {
   assert.deepEqual(names('moon paper'), [[], ['Paper Moon Lab']]);
   assert.deepEqual(names('moon cartoon'), [[], []]);
