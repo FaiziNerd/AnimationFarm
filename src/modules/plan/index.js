@@ -16,6 +16,7 @@ const POS = /\b(win|won|great|best|love|happy|finally|success|easy|better|works|
     /\b(fail(s|ed|ing|ure|ures)?|lost|never|worse|worst|hard|tired|sleepy|sad|broken?|crash(es|ed|ing)?|dead|wrong|problems?|debts?|ouch|alone|hurts?|pain|painful|dies?|died|dying|loses?|losing)\b/i,
   WOW = /\b(suddenly|secret|shock|wow|million|billion|huge|insane|crazy|actually|surprising|smashed|shattered)\b|!/i;
 const ANGRY = /\b(angry|furious|rage|outraged)\b/i;
+const QUESTION = /[?؟？]["'”’»)\]」』]*$/u;
 const PUSH = /\b(push(es|ed|ing)?|shove[sd]?|throw(s|ing)?|threw|knock(s|ed|ing)?)\b/i;
 const WALK = /\b(walk(s|ed|ing)?|march(es|ed|ing)?|stroll(s|ed|ing)?)\b/i;
 
@@ -27,7 +28,7 @@ function reaction(line, last) {
 }
 
 function gesture(line, i, last, props, emotion) {
-  if (line.endsWith('?')) return i ? 'shrug' : 'think';
+  if (QUESTION.test(line)) return i ? 'shrug' : 'think';
   if (emotion === 'sad') return 'tired';
   if (PUSH.test(line)) return 'push';
   if (WALK.test(line)) return 'walk';

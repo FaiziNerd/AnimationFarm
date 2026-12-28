@@ -99,3 +99,17 @@ test('actors follow actions and reactions before choosing a default pose', () =>
   assert.equal(actor('Ouch.').emotion, 'sad');
   assert.equal(actor('A furious cat.').emotion, 'angry');
 });
+
+test('a question gets the pose of a question, also in quotes and with other question marks', () => {
+  const poses = (script) => plan(script).scenes.map((s) => s.actors[0].pose);
+  for (const line of [
+    'Why do cats purr?',
+    '"Why do cats purr?"',
+    '“Why do cats purr?”',
+    '猫はなぜ鳴くの？',
+    'بلی کیوں بولتی ہے؟',
+  ])
+    assert.deepEqual(poses(line), ['think'], line);
+  assert.equal(poses('Cats purr.\n"But why?"')[1], 'shrug');
+  assert.deepEqual(poses('They purr.'), ['celebrate']);
+});
