@@ -16,11 +16,19 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-2765ae" alt="Apache 2.0 license"></a>
 </p>
 
+<p align="center">
+  <a href="https://imagine-art.github.io/AnimationFarm/editor.html?category=ct_ul5l53aayqzsn5pfeul26hc6wu#r=BcExCsMwDAXQq6h_FqFZfYBC925JBhELampbQTaGpPTufe-LgTAzOgJeb6ViVsk8qmskoSNdl0xrfVKRqCTUDt2TZIqa01A_p7U-0lBqXbzdwMgI6HaC0RCWZeY7w23_aMe2MQoCqlXF7w8">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/demo-still.webp">
+      <source media="(max-width: 600px)" srcset="docs/demo-mobile.webp">
+      <img src="docs/demo.webp" width="960" alt="In AnimationFarm, write a story about delivering pizza to the moon, swap in a rocket, try seven looks and save the video.">
+    </picture><br>
+    <strong>Remix this reel</strong></a> · <a href="docs/reels/">Examples</a> · <a href="docs/architecture.md">Docs</a>
+</p>
+
 **AnimationFarm** is a free, open-source video maker that runs in your browser. Start with a script or browse the creator directory for a style you like. Open a profile, watch an example and select **Create a video like this**. Enter your idea to make a vertical video you can edit and export.
 
 Every category and creator comes with a ZIP containing `SKILL.md`, `LOOK.md`, `DESIGN.md` and a colour palette.
-
-[Watch the 17-second demo](docs/demo.gif) · [See seven example videos](docs/reels/) · [How it fits together](docs/architecture.md)
 
 ## Run it on your computer
 
