@@ -24,6 +24,13 @@ test('every picture the planner picks exists', () => {
   for (const scene of plan(SCRIPT).scenes) for (const prop of scene.props) assert.ok(vocabulary[prop.icon], prop.icon);
 });
 
+test('a long title never ends in half an emoji', () => {
+  const title = (script) => plan(script).title;
+  assert.equal(title('a'.repeat(59) + '😀 is here.'), 'a'.repeat(59));
+  assert.equal(title('a'.repeat(58) + '😀 is here.'), 'a'.repeat(58) + '😀');
+  assert.equal(title('a'.repeat(70)), 'a'.repeat(60));
+});
+
 test('a sad last line does not celebrate', () => {
   const last = (script) => plan(script).scenes.at(-1).actors[0];
   assert.deepEqual(
